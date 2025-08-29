@@ -1,0 +1,80 @@
+#:kivy 2.3.0
+#:import dp kivy.metrics.dp
+
+<HomeScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(16)
+        spacing: dp(12)
+        Label:
+            text: "SelfEye — Mobile Eye Screening (MVP)"
+            font_size: '22sp'
+        Label:
+            text: "This MVP implements Pupillometry with basic triage."
+        Button:
+            text: "Start"
+            size_hint_y: None
+            height: dp(48)
+            on_release: app.root.current = 'calibration'
+
+<CalibrationScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(16)
+        spacing: dp(12)
+        Label:
+            id: calib_status
+            text: "Calibrating..."
+        Button:
+            id: next_btn
+            text: "Continue to Pupillometry"
+            disabled: True
+            size_hint_y: None
+            height: dp(48)
+            on_release: app.root.current = 'pupillometry'
+
+<PupillometryScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(12)
+        spacing: dp(8)
+        Label:
+            id: status_label
+            text: "Camera starting..."
+            size_hint_y: None
+            height: dp(24)
+        BoxLayout:
+            id: preview_box
+            size_hint_y: 0.8
+        BoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(8)
+            Button:
+                text: "Capture Trial"
+                on_release: root.controller.capture_trial()
+            Button:
+                text: "Finish"
+                on_release: root.save_and_next()
+
+<ResultsScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(16)
+        spacing: dp(8)
+        Label:
+            text: "Results"
+            font_size: '20sp'
+        ScrollView:
+            do_scroll_x: False
+            Label:
+                id: summary_label
+                text: root.summary
+                size_hint_y: None
+                height: self.texture_size[1]
+                text_size: self.width, None
+        Button:
+            size_hint_y: None
+            height: dp(48)
+            text: "Back to Home"
+            on_release: app.root.current = 'home'
